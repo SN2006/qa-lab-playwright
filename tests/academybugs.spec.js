@@ -22,9 +22,12 @@ test.describe('AcademyBugs: каталог і кошик', () => {
 
     await expect(page).toHaveURL(/\/my-cart\/?$/);
     // URL може змінитися раніше, ніж завантажиться таблиця кошика.
-    const product = page.getByRole('table').getByRole('link', { name: 'Blue Tshirt', exact: true });
-    await expect(product).toBeVisible();
-    const row = page.getByRole('row').filter({ has: product });
+    // У has локатор шукається всередині кожного рядка, без батьківської таблиці.
+    const row = page.getByRole('row').filter({
+      has: page.getByRole('link', { name: 'Blue Tshirt', exact: true }),
+    });
+    await expect(row).toHaveCount(1);
+    await expect(row.getByRole('link', { name: 'Blue Tshirt', exact: true })).toBeVisible();
     await expect(row.getByRole('spinbutton')).toHaveValue('1');
   });
 });

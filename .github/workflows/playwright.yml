@@ -30,6 +30,8 @@ jobs:
         run: npx playwright --version
       - name: Run tests
         timeout-minutes: 12
+        env:
+          HOME: /root
         run: npm test
       - name: Upload HTML report
         if: ${{ !cancelled() }}
