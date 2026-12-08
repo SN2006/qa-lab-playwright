@@ -12,8 +12,11 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --ipc=host
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -21,10 +24,12 @@ jobs:
           node-version: '24'
           cache: npm
       - name: Install dependencies
+        timeout-minutes: 5
         run: npm ci
-      - name: Install browsers
-        run: npx playwright install --with-deps
+      - name: Verify Playwright version
+        run: npx playwright --version
       - name: Run tests
+        timeout-minutes: 12
         run: npm test
       - name: Upload HTML report
         if: ${{ !cancelled() }}
