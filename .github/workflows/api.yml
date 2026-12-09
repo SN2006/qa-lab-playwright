@@ -1,0 +1,34 @@
+name: Petstore API Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Run Petstore CRUD test
+        run: npx playwright test --config=playwright.api.config.js
+      - name: Upload API reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: petstore-api-results
+          path: |
+            playwright-report-api/
+            test-results-api/
+          retention-days: 14

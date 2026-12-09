@@ -6,3 +6,8 @@ playwright/.cache/
 .env
 .env.*
 !.env.example
+
+/playwright-report-api/
+/test-results-api/
+/playwright-report-demo/
+/test-results-demo/
